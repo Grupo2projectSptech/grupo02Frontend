@@ -1,8 +1,11 @@
 import axios from 'axios';
 import { storage } from '../utils/storage';
 
+// Defina VITE_API_URL no .env do front (ex.: http://localhost para usar o Nginx).
+export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
+
 const api = axios.create({
-  baseURL: 'http://localhost:8080',
+  baseURL: API_URL,
   headers: { 'Content-Type': 'application/json' },
 });
 
@@ -32,7 +35,7 @@ api.interceptors.response.use(
 
         if (refreshToken) {
           const response = await axios.post(
-            'http://localhost:8080/api/auth/refresh',
+            `${API_URL}/api/auth/refresh`,
             { refreshToken }
           );
 
