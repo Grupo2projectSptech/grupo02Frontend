@@ -10,6 +10,7 @@ import Dashboard    from './pages/Dashboard';
 import Fornecedores from './pages/Fornecedores';
 import Produtos     from './pages/Produtos';
 import Cadastro     from './pages/Cadastro';
+import EsqueciSenha from './pages/EsqueciSenha';
 import Vendas       from './pages/Vendas';
 import Marketplace  from './pages/Marketplace';
 
@@ -47,6 +48,7 @@ function AppRoutes() {
       <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="/login"    element={isAuthenticated() ? <Navigate to="/dashboard" replace /> : <Login />} />
       <Route path="/cadastro" element={isAuthenticated() ? <Navigate to="/dashboard" replace /> : <Cadastro />} />
+      <Route path="/esqueci-senha" element={isAuthenticated() ? <Navigate to="/dashboard" replace /> : <EsqueciSenha />} />
       <Route path="/dashboard"    element={<PrivateRoute><AppLayout><Dashboard /></AppLayout></PrivateRoute>} />
       <Route path="/fornecedores" element={<PrivateRoute><AppLayout><Fornecedores /></AppLayout></PrivateRoute>} />
       <Route path="/produtos"     element={<PrivateRoute><AppLayout><Produtos /></AppLayout></PrivateRoute>} />

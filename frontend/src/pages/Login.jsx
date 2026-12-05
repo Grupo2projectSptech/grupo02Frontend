@@ -148,6 +148,10 @@ export default function Login() {
             {errors.password && <div className="field-error">{errors.password}</div>}
           </div>
 
+          <button type="button" className="login-esqueci" onClick={() => navigate('/esqueci-senha')}>
+            Esqueci minha senha
+          </button>
+
           <button className="login-btn" type="submit" disabled={loading}>
             {loading ? 'Entrando...' : 'Entrar →'}
           </button>
