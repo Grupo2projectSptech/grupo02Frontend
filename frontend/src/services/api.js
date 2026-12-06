@@ -102,7 +102,7 @@ export const userService = {
 // ─────────────────────────────────────────────
 export const fornecedorService = {
   // Português
-  listar: () => api.get('/api/fornecedores'),
+  listar: (params) => api.get('/api/fornecedores', { params }),
   buscar: (id) => api.get(`/api/fornecedores/${id}`),
   criar: (data) => api.post('/api/fornecedores', data),
   atualizar: (id, data) => api.put(`/api/fornecedores/${id}`, data),
@@ -122,7 +122,7 @@ export const fornecedorService = {
 // ─────────────────────────────────────────────
 export const produtoService = {
   // Português
-  listar: () => api.get('/api/produtos'),
+  listar: (params) => api.get('/api/produtos', { params }),
   buscar: (id) => api.get(`/api/produtos/${id}`),
   criar: (data) => api.post('/api/produtos', data),
   atualizar: (id, data) => api.put(`/api/produtos/${id}`, data),

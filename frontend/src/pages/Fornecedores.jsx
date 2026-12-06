@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Plus, X, FileText, FileSpreadsheet, Search, Loader } from 'lucide-react';
 import { fornecedorService, produtoService } from '../services/api';
+
+const lista = (res) => Array.isArray(res?.data) ? res.data : (res?.data?.content ?? []);
 import { validators, validateForm } from '../utils/validators';
 import { formatCNPJ, formatPhone, formatCEP } from '../utils/formatters';
 import ImportacaoModal from '../components/ImportacaoModal';
@@ -76,8 +78,9 @@ export default function Fornecedores() {
 
   const load = () => {
     setLoading(true);
-    Promise.all([fornecedorService.listar(), produtoService.listar()])
-      .then(([f, p]) => { setItems(f.data); setAllProdutos(p.data); })
+    // A API devolve página ({ content, ... }); pede até 100 itens (limite do backend)
+    Promise.all([fornecedorService.listar({ size: 100 }), produtoService.listar({ size: 100 })])
+      .then(([f, p]) => { setItems(lista(f)); setAllProdutos(lista(p)); })
       .catch(() => toast.error('Erro ao carregar dados'))
       .finally(() => setLoading(false));
   };
@@ -154,7 +157,7 @@ export default function Fornecedores() {
   };
 
   const filtered = items.filter(i =>
-    i.nome.toLowerCase().includes(search.toLowerCase()) ||
+    (i.nome || '').toLowerCase().includes(search.toLowerCase()) ||
     (i.categoria || '').toLowerCase().includes(search.toLowerCase()) ||
     (i.cnpj || '').includes(search)
   );
